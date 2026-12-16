@@ -33,12 +33,37 @@ small{color:#7189a5}
 <p><small>Early prototype · AI connection not added yet</small></p>
 </main>
 <script>
-function send(){
-const input=document.getElementById('message');
-const reply=document.getElementById('reply');
-if(!input.value.trim())return;
-reply.textContent="Your command: "+input.value+"\nAI engine abhi connect nahi hua. Ye agla development step hai.";
-input.value="";
+async function send(){
+  const input = document.getElementById('message');
+  const reply = document.getElementById('reply');
+  const message = input.value.trim();
+
+  if(!message) return;
+
+  reply.textContent = "MRΛLIK X soch raha hai...";
+  input.value = "";
+
+  try {
+    const response = await fetch(
+      "https://mrlik-x-ai321.cmwkhan977.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({message})
+      }
+    );
+
+    const data = await response.json();
+
+    if(!response.ok) throw new Error("AI service error");
+
+    reply.textContent = data.reply || "Jawab nahi mila.";
+
+  } catch(error) {
+    reply.textContent = "Connection error. Dobara koshish karo.";
+  }
 }
 </script>
 </body>
